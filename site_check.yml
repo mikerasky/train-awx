@@ -1,0 +1,16 @@
+---
+- name: Basic AWX playbook check
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Announce start
+      ansible.builtin.debug:
+        msg: "Running basic playbook from train-awx..."
+
+    - name: Pause briefly to observe job stream
+      ansible.builtin.pause:
+        seconds: 4
+
+    - name: Announce completion
+      ansible.builtin.debug:
+        msg: "Basic playbook finished cleanly."
