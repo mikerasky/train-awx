@@ -1,16 +1,15 @@
 ---
-- name: Basic AWX playbook check
+- name: Basic AWX and Floci-AZ check
   hosts: all
   gather_facts: false
   tasks:
-    - name: Announce start
-      ansible.builtin.debug:
-        msg: "Running basic playbook from train-awx..."
+    - name: Check Floci-AZ UI endpoint
+      ansible.builtin.uri:
+        url: http://host.docker.internal:4577/_floci/ui
+        method: GET
+        status_code: 200
+      register: floci_status
 
-    - name: Pause briefly to observe job stream
-      ansible.builtin.pause:
-        seconds: 4
-
-    - name: Announce completion
+    - name: Report Floci-AZ status
       ansible.builtin.debug:
-        msg: "Basic playbook finished cleanly."
+        msg: "Floci-AZ responded with HTTP {{ floci_status.status }}"
